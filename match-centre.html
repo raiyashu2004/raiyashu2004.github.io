@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Centre - Case Study | Achintya Rai</title>
+  <meta name="description" content="Match Centre — Football decision support, two-stage pass completion and shot-creation models across 120 La Liga matches, and zero-dependency browser inference." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#f8fafc',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#e2e8f0',
+        lineColor: '#059669',
+        secondaryColor: '#d1fae5',
+        tertiaryColor: '#ffffff'
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="nav-brand">Achintya<span>.</span></div>
+      <a href="index.html" class="social-pill" style="text-decoration: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; margin-right: 4px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back to Home
+      </a>
+    </nav>
+
+    <section class="hero fade-up">
+      <div class="accent-bg">Project Case Study · Sports Data Science &amp; ML Engineering</div>
+      <h1>Match Centre</h1>
+      <p>Football touchline decision support and post-match analysis powered by two-stage pass completion and pass-to-shot models evaluated chronologically across 120 La Liga matches—compiled into a zero-dependency interactive web app.</p>
+      <div style="display: flex; gap: 1.25rem; font-weight: 600; font-size: 0.875rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <a href="https://achintya.codes/match-centre/" target="_blank" rel="noopener" style="color: var(--accent);">Live Interactive Dashboard &rarr;</a>
+        <a href="https://github.com/raiyashu2004/match-centre" target="_blank" rel="noopener" style="color: var(--text-main);">GitHub Repository &rarr;</a>
+        <a href="index.html?door=0" style="color: var(--text-muted);">Explore in Doors</a>
+      </div>
+    </section>
+
+    <h2 class="section-header fade-up">The Decision Problem &amp; Leakage Discipline</h2>
+    <div class="card fade-up">
+      <p style="color: var(--text-muted); line-height: 1.7;">
+        At 85:01 of the April 2017 Clásico (Real Madrid 2–2 Barcelona, down to ten men), an analyst has to decide whether to commit an extra runner forward or hold cover behind the ball—before knowing what happened in the final five minutes. Match Centre pauses the replay there so staff inspect rolling-window metrics, test alternative pass targets in the Pass Lab, and log a pre-committed coaching instruction before revealing the next five minutes.
+      </p>
+      <p style="color: var(--text-muted); line-height: 1.7; margin-top: 1rem;">
+        Every calculation is strictly gated on <strong>action completion time</strong> rather than event start time. Automated Python and Node.js unit tests verify that future goals, red cards, or post-hoc provider flags (<code>shot_assist</code>, <code>assisted_shot_id</code>) cannot leak into earlier coaching briefs, and that predictions are invariant under left–right flank mirroring.
+      </p>
+    </div>
+
+    <h2 class="section-header fade-up">Two-Stage Modeling &amp; Pipeline Architecture</h2>
+    <div class="card fade-up" style="overflow-x: auto; text-align: center;">
+      <pre class="mermaid">
+        graph LR
+          SB[StatsBomb Open Data - 120 Earlier La Liga Matches] --> Split[Chronological Split - 80 Train / 40 Test]
+          Split --> Feat[14 Mirror-Invariant Geometric Features]
+          Feat --> Comp[Stage 1: P Complete Logistic + GBDT Benchmark]
+          Feat --> Shot[Stage 2: P Shot in 10s Given Complete]
+          Comp --> Export[Folded Scaler Weights + Parity Vectors]
+          Shot --> Export
+          Export --> Engine[Zero-Dep JS Engine - 1e-10 Parity]
+          Engine --> Desk[Coach Desk Replay, Pass Lab &amp; Live Tagging]
+          YOLO[YOLO11s + BoT-SORT Audit - 646 Previews] --> Desk
+      </pre>
+    </div>
+
+    <h2 class="section-header fade-up">Empirical Evaluation &amp; Key Data Science Findings</h2>
+    <div class="card fade-up">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">1. Risk-Reward Pass Lab: P(complete) × P(shot | complete)</h3>
+      <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+        Scoring only completed passes creates survivorship bias when testing unplayed destinations. Match Centre pairs a pass-completion model (<strong>76,420</strong> train / <strong>40,697</strong> test attempted passes; <strong>0.857</strong> AUC logistic, <strong>0.887</strong> GBDT) with a conditional shot-within-10s model (<strong>58,003</strong> train / <strong>33,079</strong> test completed passes; <strong>0.843</strong> AUC, <strong>0.320</strong> Average Precision). Multiplying both probabilities reveals why risky box entries (e.g., Marcelo to James at 85:01: 69.4% conditional shot rate × 33.9% completion = <strong>23.5% expected threat</strong>) carry real turnover risk.
+      </p>
+
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">2. Proving What Limits Performance via Baselines &amp; Context Audits</h3>
+      <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+        Using match-clustered 95% bootstrap confidence intervals across 40 out-of-time matches, adding <code>goal_angle</code> and directional geometry beats a single-feature <code>distance_to_goal</code> baseline on Average Precision (<strong>+0.0024 to +0.0100</strong> ΔAP). Crucially, a nonlinear <code>HistGradientBoostingClassifier</code> on the same coordinates ties logistic regression (0.843 AUC), while adding kick-time StatsBomb context (<code>under_pressure</code>, pass height, cross, ball speed) lifts completion to <strong>0.917 AUC</strong> and shot AP to <strong>0.331</strong>—proving unobserved defensive context is the true bottleneck.
+      </p>
+
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">3. Zero-Dependency Browser Inference, Rule Base Rates &amp; CV Audit</h3>
+      <p style="color: var(--text-muted); line-height: 1.7;">
+        Training-set <code>StandardScaler</code> parameters are folded directly into logistic weights so pure JavaScript reproduces scikit-learn probabilities within <strong>1e−10</strong> inside a single self-contained HTML artifact. Accompanying audits quantify coaching-rule trigger frequencies across <strong>20,396</strong> ten-minute rolling windows and measure YOLO11s confidence-threshold sensitivity across <strong>646</strong> match previews and <strong>4,422</strong> person boxes.
+      </p>
+    </div>
+
+    <footer style="margin-top: 4rem;">
+      <div>© 2026 Achintya Rai. Based in India.</div>
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .section-header, .hero, .nav-socials').forEach(el => {
+      el.classList.add('fade-up');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

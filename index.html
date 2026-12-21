@@ -2874,7 +2874,7 @@ html[data-mode="dark"] .totop {
               <span class="item__door" style="--dcolor: #2563eb;">01</span>
               <span class="item__info">
                 <b>AI &amp; Data Science</b>
-                <small>STRATEGOS • JurisAI • eCourts Lakehouse</small>
+                <small>Match Centre • STRATEGOS • JurisAI • eCourts</small>
               </span>
               <span class="item__arrow">↗</span>
             </a>
@@ -3201,6 +3201,7 @@ html[data-mode="dark"] .totop {
         <div class="ft-work-grid">
           <div class="ft-link-list">
             <a class="ft-link" href="#works" onclick="openDoor(0); return false;">AI &amp; Data Science</a>
+            <a class="ft-link" href="match-centre.html">Match Centre</a>
             <a class="ft-link" href="ecourts.html">eCourts Pipeline</a>
             <a class="ft-link" href="#works" onclick="openDoor(3); return false;">Algorithms &amp; DSA</a>
           </div>
@@ -3884,14 +3885,25 @@ const DOORS = [
     doorDk: "#152033",
     tagline: "AUTONOMOUS AGENTS, RAG SYSTEMS & APPLIED NLP",
     list: [
+      "Two-stage sports decision modeling across 120 matches",
       "Autonomous ReAct reasoning loops",
       "Production RAG vector pipelines with pgvector",
       "Medallion data lakehouse architecture (eCourts)",
       "Secure sandboxed Python execution",
       "Domain-specific legal intelligence (JurisAI)"
     ],
-    page: "Autonomous data science agents, semantic vector retrieval systems, and end-to-end lakehouse pipelines.",
+    page: "Two-stage sports decision systems, autonomous data science agents, semantic vector retrieval, and lakehouse pipelines.",
     projects: [
+      {
+        t: "Match Centre",
+        kind: "Sports Data Science",
+        sub: "Two-Stage Pass Modeling & Touchline Decision Support",
+        d: "Chronological evaluation of 117,117 La Liga passes across 120 matches pairing pass completion (0.857 AUC) and conditional shot creation (0.843 AUC) with zero-dependency JS inference (1e-10 parity), live tagging, and YOLO11s detection audits.",
+        u: "https://achintya.codes/match-centre/",
+        cs: "match-centre.html",
+        img: "assets/3d-match-centre.jpg",
+        tags: ["Python", "scikit-learn", "StatsBomb", "YOLOv11", "JavaScript", "CI/CD"]
+      },
       {
         t: "STRATEGOS",
         kind: "AI Agent",
