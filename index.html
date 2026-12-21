@@ -1665,6 +1665,7 @@ html[data-mode="dark"] .totop {
 
 /* Entering Gate Camera Zoom */
 .doors.entering-gate {
+  z-index: 50;
   transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease;
   transform: scale(7.5) !important;
   opacity: 0;
@@ -1673,6 +1674,7 @@ html[data-mode="dark"] .totop {
 
 /* Exiting Gate Camera Pull-Back (Moving out effect from the door) */
 .doors.exiting-gate {
+  z-index: 50;
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease !important;
   transform: scale(1) !important;
   opacity: 1 !important;
@@ -3655,6 +3657,8 @@ addEventListener("pointermove", e => {
 
 
 let isEntering = false;
+let isExiting = false;
+let currentDoorIndex = 0;
 const portalVeil = $("#portalVeil");
 const workView = $("#workView");
 
@@ -3686,6 +3690,11 @@ DOORS.forEach((door, index) => {
 });
 
 function renderGallery(i) {
+  currentDoorIndex = i;
+  lastDoor = doorsState[i]?.way || lastDoor;
+  if (workView.open) {
+    doorsState.forEach((d, k) => d.s.set(k === i ? 1.25 : 0));
+  }
   const {name, projects} = DOORS[i];
   [...rooms.children].forEach((button, k) => {
     button.setAttribute("aria-pressed", String(k === i));
@@ -3719,44 +3728,107 @@ function renderGallery(i) {
 
 let lastDoor;
 let exitTimer;
+function doorOrigin(way) {
+  const r = way.getBoundingClientRect();
+  const box = sec.getBoundingClientRect();
+  return (r.left + r.width / 2 - box.left) + "px " + (r.top + r.height * 0.45 - box.top) + "px";
+}
+
 function enterDoor(i) {
-  if (isEntering || workView.open) return;
+  if (isEntering || isExiting || workView.open) return;
   isEntering = true;
+  currentDoorIndex = i;
   lastDoor = doorsState[i].way;
   hideDoor();
   setBadge(false);
-  doorsState[i].s.set(1.2);
-  const r = lastDoor.getBoundingClientRect();
-  const box = sec.getBoundingClientRect();
-  sec.style.transformOrigin = (r.left + r.width/2 - box.left) + "px " + (r.top + r.height/2 - box.top) + "px";
+  doorsState[i].u.classList.add("press");
+  setTimeout(() => doorsState[i].u.classList.remove("press"), 300);
+  doorsState[i].s.set(1.25);
+  sec.style.transformOrigin = doorOrigin(lastDoor);
+  sec.classList.remove("exiting-gate");
   sec.classList.add("entering-gate");
   portalVeil.classList.add("active");
   renderGallery(i);
+  const enterDelay = reducedMotion.matches ? 0 : 520;
+  const settleDelay = reducedMotion.matches ? 0 : 200;
   setTimeout(() => {
     document.documentElement.style.overflow = "hidden";
     workView.showModal();
     workView.scrollTop = 0;
     requestAnimationFrame(() => workView.classList.add("open"));
-    portalVeil.classList.remove("active");
-    sec.classList.remove("entering-gate");
-    sec.style.transformOrigin = "";
-    hideDoor();
-    isEntering = false;
-  }, reducedMotion.matches ? 0 : 520);
+    setTimeout(() => {
+      portalVeil.classList.remove("active");
+      sec.classList.remove("entering-gate");
+      sec.style.transformOrigin = "";
+      isEntering = false;
+    }, settleDelay);
+  }, enterDelay);
 }
 
 function closeDoor() {
-  if (!workView.open) return;
-  workView.classList.remove("open");
+  if (!workView.open || isExiting || isEntering) return;
   clearTimeout(exitTimer);
-  exitTimer = setTimeout(() => workView.close(), reducedMotion.matches ? 0 : 180);
+  if (reducedMotion.matches) {
+    workView.classList.remove("open", "exiting");
+    hideDoor();
+    workView.close();
+    return;
+  }
+  isExiting = true;
+  const i = currentDoorIndex >= 0 ? currentDoorIndex : 0;
+  const d = doorsState[i];
+
+  // Prepare the open doorway behind the modal at peak zoom before revealing
+  if (d) d.s.set(1.25);
+  sec.classList.remove("entering-gate", "exiting-gate");
+  sec.style.transform = "";
+  sec.style.transformOrigin = "";
+  const way = d ? d.way : lastDoor;
+  sec.style.transformOrigin = way ? doorOrigin(way) : "50% 45%";
+  sec.style.transform = "scale(7.5)";
+  sec.style.opacity = "0";
+  portalVeil.classList.add("active");
+
+  workView.classList.remove("open");
+  workView.classList.add("exiting");
+
+  exitTimer = setTimeout(() => {
+    sec.style.opacity = "1";
+    workView.close();
+    workView.classList.remove("exiting");
+    void sec.offsetWidth;
+
+    // Pull camera smoothly backwards out of the open doorway
+    portalVeil.classList.remove("active");
+    sec.classList.add("exiting-gate");
+    sec.style.transform = "scale(1)";
+
+    // Halfway through pull-back, swing the door shut with brass latch rebound
+    setTimeout(() => {
+      if (d) {
+        d.s.set(0);
+        d.u.classList.add("press");
+        setTimeout(() => d.u.classList.remove("press"), 300);
+      }
+    }, 360);
+
+    // Restore normal interactive state
+    setTimeout(() => {
+      sec.classList.remove("exiting-gate");
+      sec.style.transform = "";
+      sec.style.transformOrigin = "";
+      sec.style.opacity = "";
+      document.documentElement.style.overflow = "";
+      isExiting = false;
+    }, 760);
+  }, 240);
 }
 workView.addEventListener("cancel", event => {
   event.preventDefault();
   closeDoor();
 });
 workView.addEventListener("close", () => {
-  document.documentElement.style.overflow = "";
+  if (!isExiting) document.documentElement.style.overflow = "";
   lastDoor?.focus({preventScroll:true});
   const url = new URL(location.href);
   if (url.searchParams.has("door")) {
@@ -3799,7 +3871,7 @@ try {
 // Wire door click to enterDoor
 doorsState.forEach((d, i) => {
   d.way.addEventListener("pointerenter", e => {
-    if (isEntering || e.pointerType === "touch" || matchMedia("(max-width: 768px)").matches) return;
+    if (isEntering || isExiting || e.pointerType === "touch" || matchMedia("(max-width: 768px)").matches) return;
     placeBadge(e);
     setBadge(true);
     showDoor(i);
@@ -3814,7 +3886,7 @@ doorsState.forEach((d, i) => {
 });
 
 sec.addEventListener("pointerleave", () => {
-  if (isEntering) return;
+  if (isEntering || isExiting) return;
   setBadge(false);
   hideDoor();
 });

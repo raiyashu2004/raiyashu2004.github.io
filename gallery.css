@@ -10,6 +10,11 @@
 }
 .roomv::backdrop { background: var(--background); }
 .roomv.open { opacity: 1; transform: none; }
+.roomv.exiting {
+  opacity: 0;
+  transform: scale(1.04) translateY(16px);
+  transition: opacity .24s ease, transform .28s var(--e-soft);
+}
 .roomv__rail {
   position: sticky; top: 0; z-index: 2;
   background: var(--background);
