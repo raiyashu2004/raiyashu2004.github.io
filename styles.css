@@ -104,7 +104,7 @@
 
     .social-pill:hover {
       background: var(--text-main);
-      color: #ffffff;
+      color: var(--bg);
       border-color: var(--text-main);
       transform: translateY(-2px);
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
@@ -362,7 +362,7 @@
 
     .btn-contact {
       background: var(--accent);
-      color: #fff;
+      color: var(--bg);
       padding: 0.75rem 2rem;
       border-radius: 8px;
       font-weight: 600;
@@ -373,7 +373,7 @@
     .btn-contact:hover {
       opacity: 0.9;
       transform: translateY(-2px);
-      color: #fff;
+      color: var(--bg);
     }
 
     /* ── Footer ── */
