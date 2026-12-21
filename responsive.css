@@ -1,0 +1,93 @@
+/* Keep legible type and consistent gutters between breakpoints. */
+html { font-size: 100%; }
+.shell { max-width: 88rem; padding-inline: clamp(1.1rem, 5vw, 5.5rem); }
+.hdr__in { gap: clamp(.5rem, 2vw, 1.5rem); }
+.hdr__right { padding-right: 2.5rem; }
+.hdr__right .clock { white-space: nowrap; }
+.ft-work-grid, .ft-columns { min-width: 0; }
+.ft-link-list, .ft-link, .ft-status-list { min-width: 0; overflow-wrap: anywhere; }
+.ft-headline { font-size: clamp(2rem, 7.25vw, 6.4rem); }
+.ft-actions { row-gap: .75rem; }
+.project-modal__card { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.project-modal__input, .project-modal__textarea { font-size: 1rem; }
+.project-modal__title { text-wrap: balance; }
+.blog-main, .story__stage, .hero__left { min-width: 0; }
+.article-card { overflow-wrap: anywhere; }
+.article-card pre { max-width: 100%; overflow: auto; }
+@media (min-width:1024px) {
+  .hero .h1 { font-size: clamp(3rem, 5.15vw, 4.7rem); }
+  .hero__content { column-gap: 1rem; }
+  .hero .fig { max-width: 43vw; right: max(1rem, (100% - 88rem)/2); }
+  .hero .ctas { gap: .55rem; }
+  .unit { max-width: clamp(10.25rem, (100svh - 15rem)/2.25, 18rem); }
+}
+@media (min-width:1024px) and (max-width:1190px) {
+  .nav { gap: 1.15rem; }
+  .hdr__right .clock__date, .hdr__right .clock__sep { display: none; }
+  .hero .pill--outline .pill__in { padding-inline: 1.1rem; }
+}
+@media (max-width:1023.98px) {
+  .hero { --fig-h: clamp(16rem, 73vw, 28rem); }
+  .hero__content { padding-top: 7rem; padding-bottom: calc(var(--fig-h) + 1rem); }
+  .hero .h1 { font-size: clamp(1.85rem,8.35vw,3.55rem); }
+  .doors__wall { padding-inline: 4vw; }
+  .unit { max-width: none; }
+  .story__stage { gap: 2rem; }
+}
+@media (max-width:768px) {
+  .doors__row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.75rem 1.15rem; }
+  .doors__wall { max-width: 31rem; padding-inline: 6vw; }
+  .doors .dinfo, .door-cursor { display: none; }
+  .doors .doorway { cursor: pointer; }
+  .doors { padding-block: 6rem 3rem; }
+  .story { padding-block: 4rem; }
+  .story__stage { grid-template-columns: minmax(0,1fr); }
+  .story__clock { position: static; margin: 0; }
+  .story__line { padding-left: 1.1rem; }
+  .ch { padding-bottom: 2.5rem; }
+  .ch:last-child { padding-bottom: 0; }
+  .article-card { padding: 1.25rem; border-radius: 1.25rem; }
+  .article-title { font-size: 1.55rem; }
+  .blog-filters { gap: .5rem; }
+  .filter-btn { min-height: 44px; }
+  .ft-work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+  .hdr__in { padding-block: .95rem; }
+  .hdr__right { padding-right: 1.9rem; }
+  .nav-toggle { width: 44px; height: 44px; }
+  .hero__content { padding-top: 6.25rem; }
+  .hero__left { gap: 1.3rem; }
+  .hero .ctas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+  .ctas .pill:first-child { grid-column: 1/-1; }
+  .ctas .pill__in { width: 100%; justify-content: center; min-height: 46px; padding-inline: .5rem; }
+  .ctas .pill--arrow .pill__in { justify-content: space-between; padding-left: 1.25rem; }
+  .hero__bar { font-size: clamp(.6rem,2.6vw,.73rem); }
+  .hero .eyebrow { font-size: clamp(.72rem,3.3vw,.875rem); }
+  .ft-actions .ft-btn { width: 100%; justify-content: center; }
+  .ft-actions .ft-btn--primary { justify-content: space-between; }
+  .ft-bottom { gap: .75rem; }
+}
+@media (max-width:370px) {
+  .hdr__right .clock { display: none; }
+  .ft-work-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero *, .doors *, .story *, .article-card { transition: none !important; }
+}
+
+/* Let the portrait use the remaining space beneath the intro on tall phones. */
+@media (max-width: 1023.98px) {
+  .hero__content { flex: none; padding-bottom: 0; }
+  .hero__stage { position: relative; order: 1; min-height: var(--fig-h); flex: 1; }
+  .hero__stage .fig { height: 110%; bottom: 0; }
+  .hero__bar { order: 2; }
+  .totop { display: none; }
+}
+@media (max-width: 768px) {
+  .story__yr, .story__when { display: none; }
+  .story__line .ch { opacity: 1; transform: none; }
+  .doors .plate { width: 72cqi; font-size: 6.4cqi; }
+  .cord__hit { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+}

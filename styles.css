@@ -477,3 +477,43 @@
     body.splash-active {
       overflow: hidden;
     }
+
+/* Carry the home palette and type into every case study. */
+:root {
+  --bg: #e8e4e0; --bg-alt: #f3efea;
+  --text-main: #1a1818; --text-muted: #504a47; --text-light: #645f5b;
+  --border: #d2cac3; --border-hover: #b7ada5;
+  --accent: #6740ac; --accent-light: #ded5e7;
+  --font-sans: Onest, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #1a1818; --bg-alt: #262222; --text-main: #f2eeeb;
+  --text-muted: #d1cac6; --text-light: #c2bcb8; --border: #443e3c;
+  --border-hover: #68615c; --accent: #d2b9ff; --accent-light: #342a41;
+}
+.container { max-width: 62rem; padding-inline: clamp(1rem,5vw,3.25rem); }
+nav { flex-wrap: wrap; gap: .5rem; padding: 1.25rem 0; margin-bottom: clamp(2rem,6vw,4rem); }
+.nav-brand { font-size: 1.35rem; }
+.social-pill { min-height: 44px; }
+.hero h1 {
+  font-size: clamp(1.9rem,7vw,4.6rem); letter-spacing: -.045em;
+  line-height: 1.06; overflow-wrap: anywhere; text-wrap: balance;
+}
+.hero p { font-size: clamp(1rem,2vw,1.25rem); max-width: 60ch; }
+.hero > div:last-child { flex-wrap: wrap; align-items: center; }
+.hero a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero { margin-bottom: 2rem; }
+.section-header { font-size: clamp(1.4rem,3vw,2rem); line-height: 1.2; margin-top: 3rem; }
+.card { background: var(--bg-alt); padding: clamp(1.1rem,4vw,2rem); overflow-wrap: anywhere; }
+.card:hover { transform: none; }
+.mermaid { overflow: auto; text-align: left; }
+.mermaid svg { min-width: 42rem; background: #fbfaf8; border-radius: .65rem; }
+@media (max-width: 420px) {
+  nav .social-pill { padding-inline: .55rem; font-size: .75rem; }
+  .nav-brand { font-size: 1.15rem; }
+  .accent-bg { font-size: .78rem; border-radius: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1; transform: none; transition: none; }
+}

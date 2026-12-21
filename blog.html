@@ -72,10 +72,6 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
 }
-@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
-@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-@media (max-width: 1024px) { html { font-size: 1.5625vw; } }
-@media (max-width: 640px) { html { font-size: 4.444444vw; } }
 
 body {
   background: var(--background);
@@ -1322,6 +1318,7 @@ img { display: block; max-width: 100%; }
   }
 }
 </style>
+<link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
@@ -1925,8 +1922,8 @@ try {
 
   function layout() {
     const vw = innerWidth, vh = innerHeight;
-    let offset = vw >= 1024 ? 70 : 45;
-    L = Math.min(270, Math.max(180, vh * 0.28));
+    let offset = vw >= 1024 ? 44 : 24;
+    L = vw < 641 ? 112 : Math.min(270, Math.max(180, vh * 0.28));
     EXT_MAX = 70;
     thick = 3.6;
     HIDDEN = EXT_MAX + 18;

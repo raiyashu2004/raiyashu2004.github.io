@@ -1,0 +1,104 @@
+/* Room navigation echoes the four doors in the hallway. */
+.roomv {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--background); color: var(--foreground);
+  overscroll-behavior: contain; overflow: auto; scroll-padding-top: 6rem;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .2s, transform .4s var(--e-soft);
+}
+.roomv::backdrop { background: var(--background); }
+.roomv.open { opacity: 1; transform: none; }
+.roomv__rail {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--background);
+  border-bottom: 1px solid rgba(var(--fg-rgb), .12);
+}
+.roomv__nav, #rooms, #backBtn, .project__links, .project__links a {
+  display: flex; align-items: center;
+}
+.roomv__nav { justify-content: space-between; min-height: 5rem; }
+#backBtn { min-height: 44px; font-size: .95rem; font-weight: 550; gap: .6rem; }
+#backBtn span { font-size: 1.4em; transition: transform .22s; }
+#backBtn:hover span { transform: translateX(-4px); }
+#rooms button {
+  position: relative; display: grid; place-items: center;
+  width: 46px; height: 56px;
+}
+#rooms span {
+  width: 23px; height: 37px; border-radius: 13px 13px 2px 2px;
+  background:
+    radial-gradient(circle at 77% 64%, #f6db93 1.4px, #664214 1.8px, transparent 2px),
+    linear-gradient(#efd28e,#b6914a) center 38%/10px 4px no-repeat,
+    linear-gradient(115deg,#fff2,transparent 60%,#0003),var(--paint);
+  border: 1px solid #29201d88;
+  box-shadow: inset 0 0 0 2px #fff2, 0 2px 3px #170f0e30;
+  transition: transform .3s var(--e-spring);
+}
+#rooms button:hover span, #rooms [aria-pressed=true] span { transform: translateY(-3px); }
+#rooms [aria-pressed=true]::after {
+  content: ""; position: absolute; bottom: 3px;
+  width: 24px; height: 2px; background: currentColor;
+}
+.roomv :focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.roomv__in { padding-block: clamp(1.8rem, 3.5vw, 3.5rem) 5rem; }
+#wTitle {
+  font-size: clamp(2.1rem, 5.25vw, 4.7rem);
+  line-height: 1.04; letter-spacing: -.055em; font-weight: 600;
+  margin-bottom: clamp(1.75rem, 3vw, 2.8rem); text-wrap: balance;
+}
+#wTitle::after { content: "."; color: #8763cc; }
+.folio {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(2.6rem,5vw,5rem) clamp(1.5rem,3vw,3rem);
+}
+.project { display: flex; flex-direction: column; min-width: 0; }
+.project__cover {
+  display: block; overflow: hidden;
+  border-radius: clamp(1rem,1.7vw,1.5rem); background: var(--surface);
+}
+.project__cover img { width: 100%; height: auto; transition: transform .65s var(--e-soft); }
+@media (hover:hover) {
+  .project__cover:hover img { transform: scale(1.045); }
+}
+.project__text { margin-block: 1.3rem 1rem; flex: 1; }
+.project h3 {
+  font-size: clamp(1.6rem,2.65vw,2.4rem); font-weight: 600;
+  letter-spacing: -.045em; line-height: 1.1; text-wrap: balance;
+}
+.project p {
+  margin-top: .65rem; font-size: clamp(1rem,1.2vw,1.125rem);
+  line-height: 1.55; max-width: 54ch; color: rgba(var(--fg-rgb),.78);
+}
+.project__tools {
+  display: flex; flex-wrap: wrap; gap: .45rem 0;
+  font-size: .825rem; font-weight: 550; line-height: 1.4;
+  color: rgba(var(--fg-rgb),.7);
+}
+.project__tools li:not(:last-child)::after { content: "/"; margin-inline: .65rem; opacity: .45; }
+.project__links { margin-top: 1.3rem; gap: 1.5rem; flex-wrap: wrap; }
+.project__links a { gap: .45rem; min-height: 44px; font-weight: 600; font-size: .92rem; }
+.project__links span { font-size: 1.25em; transition: transform .25s; }
+.project__links a:hover span { transform: translate(2px,-2px); }
+.project__links .study {
+  border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-fg);
+  padding: .375rem .375rem .375rem 1.25rem; gap: 1rem;
+}
+.study span {
+  display: grid; place-items: center; background: var(--btn-badge-bg);
+  color: var(--btn-badge-fg); border-radius: 50%; width: 2rem; height: 2rem;
+}
+.project__links .study:hover span { transform: translateX(2px); }
+@media (max-width: 739px) {
+  .folio { grid-template-columns: minmax(0,1fr); }
+  .roomv__nav { min-height: 4.25rem; }
+  #rooms button { width: clamp(39px,11vw,46px); }
+  #backBtn { gap: .3rem; font-size: .86rem; }
+  .project__text { margin-block: 1rem .8rem; }
+  .project__links { margin-top: 1rem; }
+  .project__tools li:not(:last-child)::after { margin-inline: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roomv, .roomv *, .portal-veil, .doors.entering-gate, .doors.exiting-gate { transition: none !important; }
+}

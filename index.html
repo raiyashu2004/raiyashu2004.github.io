@@ -114,10 +114,6 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
 }
-@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
-@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-@media (max-width: 1024px) { html { font-size: 1.5625vw; } }
-@media (max-width: 640px) { html { font-size: 4.444444vw; } }
 
 body {
   background: var(--background);
@@ -820,7 +816,6 @@ html[data-mode="dark"] .hero {
   height: 1.72em;
   transform: rotateX(10deg) rotateY(-9deg);
   transform-style: preserve-3d;
-  transition: width 0.5s var(--e-soft);
 }
 .cal__stand {
   position: absolute;
@@ -1651,7 +1646,7 @@ html[data-mode="dark"] .totop {
 }
 
 /* =====================================================================
-   ENTERING GATE EFFECT & INTERACTIVE SLIDE DECK (#workView)
+   DOOR TRANSITION & PROJECT GALLERY (#workView)
    ===================================================================== */
 /* Portal Veil threshold flash during gate entry */
 .portal-veil {
@@ -1682,465 +1677,6 @@ html[data-mode="dark"] .totop {
   transform: scale(1) !important;
   opacity: 1 !important;
   pointer-events: none;
-}
-
-/* Dedicated Walk-in Room */
-.roomv {
-  position: fixed;
-  inset: 0;
-  z-index: 105;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background: var(--background);
-  color: var(--foreground);
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.5s var(--e-soft), transform 0.5s var(--e-soft);
-}
-.roomv.open {
-  opacity: 1;
-  transform: none;
-}
-.roomv.exiting {
-  opacity: 0 !important;
-  transform: scale(1.04) translateY(16px) !important;
-  filter: blur(4px);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease !important;
-}
-.roomv__glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(70% 45% at 50% 18%, rgba(var(--glow), 0.18) 0%, transparent 70%);
-  opacity: 0.85;
-}
-.roomv__in {
-  position: relative;
-  z-index: 1;
-  max-width: 82rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-.roomv__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 1.5rem;
-}
-.roomv__breadcrumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(var(--fg-rgb), 0.65);
-}
-.roomv__door {
-  color: var(--accent);
-}
-.roomv__sep {
-  color: rgba(var(--fg-rgb), 0.3);
-}
-.roomv__counter {
-  background: var(--chip-bg);
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--chip-line);
-  font-size: 0.8rem;
-  color: var(--foreground);
-}
-
-.back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1.35rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: transform 0.2s var(--e-soft), background 0.2s, border-color 0.2s;
-}
-.back-btn:hover {
-  transform: translateY(-2px);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  border-color: transparent;
-}
-.back-btn__arrow {
-  font-size: 1.15rem;
-  transition: transform 0.25s var(--e-soft);
-}
-.back-btn:hover .back-btn__arrow {
-  transform: translateX(-3px);
-}
-.kbd {
-  font-size: 0.7rem;
-  font-family: ui-monospace, 'SF Mono', monospace;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  background: rgba(var(--fg-rgb), 0.1);
-  color: inherit;
-}
-
-.whead {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.whead__title {
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.whead__desc {
-  font-size: 1.15rem;
-  color: rgba(var(--fg-rgb), 0.65);
-  max-width: 54ch;
-  line-height: 1.5;
-}
-
-/* =====================================================================
-   STACKING CARDS PRESENTATION DECK (#stackDeck)
-   ===================================================================== */
-.deck-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-.deck-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.deck-pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-}
-.deck-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--foreground);
-  font: 600 0.825rem/1 var(--font);
-  cursor: pointer;
-  transition: all 0.25s var(--e-soft);
-}
-.deck-pill:hover,
-.deck-pill.active {
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-.deck-pill__num {
-  font-family: ui-monospace, 'SF Mono', monospace;
-  font-size: 0.725rem;
-  opacity: 0.7;
-}
-
-.deck-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(var(--fg-rgb), 0.5);
-}
-.deck-cue svg {
-  width: 1rem;
-  height: 1rem;
-  animation: cueBounce 1.8s infinite ease-in-out;
-}
-@keyframes cueBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
-
-/* Stacking Cards Container */
-.stack-deck {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4.5rem;
-  padding-bottom: 14rem;
-  margin-top: 1.5rem;
-}
-
-/* Individual Sticky Stacked Card */
-.stack-card {
-  position: sticky;
-  top: calc(5.5rem + var(--card-i, 0) * 2.25rem);
-  z-index: calc(10 + var(--card-i, 0));
-  transform-origin: center top;
-  border-radius: 2.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  padding: 3rem;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  min-height: 29rem;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, filter 0.35s ease;
-  will-change: transform;
-}
-@media (max-width: 900px) {
-  .stack-card {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.5rem;
-    gap: 2rem;
-    top: calc(4.5rem + var(--card-i, 0) * 1.5rem);
-  }
-}
-@media (min-width: 900px) {
-  .stack-card.flip {
-    grid-template-columns: 1fr 1.15fr;
-  }
-  .stack-card.flip .card__left {
-    order: 2;
-  }
-  .stack-card.flip .card__right {
-    order: 1;
-  }
-}
-
-.card__header-tab {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.card__header-tab span.num {
-  font-family: ui-monospace, 'SF Mono', monospace;
-  background: rgba(var(--fg-rgb), 0.08);
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  color: var(--foreground);
-}
-
-.card__left {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.card__title {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.card__sub {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: rgba(var(--fg-rgb), 0.75);
-  margin: -0.5rem 0 0.25rem;
-}
-.card__desc {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: rgba(var(--fg-rgb), 0.72);
-}
-.card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-}
-.card__tags span {
-  font-size: 0.825rem;
-  font-weight: 600;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: var(--background);
-  border: 1px solid var(--line);
-  color: var(--foreground);
-}
-.card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-.card__go-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-  transition: transform 0.2s var(--e-soft), box-shadow 0.2s;
-}
-.card__go-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-.card__case-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--foreground);
-  border: 1.5px solid var(--line);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-.card__case-btn:hover {
-  background: rgba(var(--fg-rgb), 0.05);
-  border-color: rgba(var(--fg-rgb), 0.3);
-  transform: translateY(-2px);
-}
-
-/* 3D Interactive Screen Mockup on Right */
-.card__mockup {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/11;
-  background: #101014;
-  border-radius: 1.25rem;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 40px -15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.4s var(--e-soft);
-}
-.stack-card:hover .card__mockup {
-  transform: translateY(-4px) scale(1.02);
-}
-.card__mockup .mockup__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.card__mockup .mockup__dots {
-  display: flex;
-  gap: 0.4rem;
-}
-.card__mockup .mockup__dots i {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  display: block;
-}
-.card__mockup .mockup__dots i:nth-child(1) { background: #FF5F56; }
-.card__mockup .mockup__dots i:nth-child(2) { background: #FFBD2E; }
-.card__mockup .mockup__dots i:nth-child(3) { background: #27C93F; }
-.card__mockup .mockup__url {
-  font-family: ui-monospace, 'SF Mono', monospace;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.06);
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
-  margin-left: 0.5rem;
-}
-.card__mockup .mockup__screen {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  background: #0E0D11;
-  color: #fff;
-  padding: 0;
-}
-.mockup__3d-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.5s var(--e-soft);
-}
-.stack-card:hover .mockup__3d-art {
-  transform: scale(1.06);
-}
-.mockup__art-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 1.25rem 1.25rem 1rem;
-  background: linear-gradient(to top, rgba(10, 10, 14, 0.94) 0%, rgba(10, 10, 14, 0.5) 55%, transparent 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-.mockup__art-overlay .art-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #c9a866;
-}
-.mockup__art-overlay .art-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
 }
 
 /* =====================================================================
@@ -2786,6 +2322,8 @@ html[data-mode="dark"] .totop {
   .story__clock { position: static; margin-bottom: 2rem; }
 }
 </style>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
@@ -3109,48 +2647,21 @@ html[data-mode="dark"] .totop {
 <!-- Portal Veil Threshold Flash -->
 <div class="portal-veil" id="portalVeil" aria-hidden="true"></div>
 
-<!-- ============ DEDICATED WALK-IN WORK VIEW (ROOM WITH SLIDES) ============ -->
-<div id="workView" class="roomv" hidden>
-  <div class="roomv__glow" aria-hidden="true"></div>
-  <div class="shell roomv__in">
-    <!-- Top Navigation Bar inside the Room -->
-    <div class="roomv__top">
-      <div class="roomv__breadcrumb">
-        <span class="roomv__door" id="wCategoryTag">Web Development</span>
-        <span class="roomv__sep">•</span>
-        <span class="roomv__counter" id="wSlideCounter">Project 1 of 3</span>
-      </div>
-      <button class="back-btn" id="backBtn" type="button" aria-label="Return to doors">
-        <span class="back-btn__arrow">←</span>
-        <span>Back to the doors</span>
-        <kbd class="kbd">ESC</kbd>
+<!-- The modal keeps the rest of the page inert while browsing projects. -->
+<dialog id="workView" class="roomv" aria-labelledby="wTitle">
+  <div class="roomv__rail">
+    <div class="shell roomv__nav">
+      <button id="backBtn" type="button" autofocus>
+        <span aria-hidden="true">←</span> Back to doors
       </button>
-    </div>
-
-    <!-- Room Header -->
-    <header class="whead">
-      <h1 class="whead__title" id="wTitle">Web Development</h1>
-      <p class="whead__desc" id="wDesc">Full-stack autonomous AI platforms, legal intelligence systems, and modern web applications.</p>
-    </header>
-
-    <!-- Stacked Cards Presentation Deck -->
-    <div class="deck-wrap" id="deckWrap">
-      <div class="deck-bar">
-        <!-- Quick pills to jump between projects -->
-        <nav class="deck-pills" id="deckPills" aria-label="Projects in this category"></nav>
-
-        <!-- Scroll prompt cue -->
-        <div class="deck-cue" aria-hidden="true">
-          <span>Scroll to stack &amp; explore cards</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </div>
-      </div>
-
-      <!-- The Stacking Cards Container -->
-      <div class="stack-deck" id="stackDeck"></div>
+      <nav id="rooms" aria-label="Switch discipline"></nav>
     </div>
   </div>
-</div>
+  <div class="shell roomv__in">
+    <h2 id="wTitle" aria-live="polite"></h2>
+    <div class="folio" id="folio"></div>
+  </div>
+</dialog>
 
 <!-- ============ STATEMENT FOOTER & CONTACT ============ -->
 <footer class="site-footer-sec" id="contact" aria-labelledby="footerHeadline">
@@ -3332,7 +2843,7 @@ html[data-mode="dark"] .totop {
    INTERACTIVITY LOGIC
    ===================================================================== -->
 <script>
-const $ = s => document.querySelector(s);
+const $ = (s, scope = document) => scope.querySelector(s);
 const root = document.documentElement;
 
 // Set current year
@@ -3479,8 +2990,8 @@ try {
 
   function layout() {
     const vw = innerWidth, vh = innerHeight;
-    let offset = vw >= 1024 ? 70 : 45;
-    L = Math.min(270, Math.max(180, vh * 0.28));
+    let offset = vw >= 1024 ? 44 : 24;
+    L = vw < 641 ? 112 : Math.min(270, Math.max(180, vh * 0.28));
     EXT_MAX = 70;
     thick = 3.6;
     HIDDEN = EXT_MAX + 18;
@@ -3817,6 +3328,8 @@ try {
       max = Math.max(max, measure.getBoundingClientRect().width);
     }
     const wEm = max / fs + 0.86;
+    const available = cal.closest(".h1").clientWidth;
+    cal.style.fontSize = Math.min(fs, available / (wEm + .6)) + "px";
     body.style.setProperty('--cal-w', wEm.toFixed(3) + 'em');
     cal.style.setProperty('--cal-w', wEm.toFixed(3) + 'em');
 
@@ -3829,6 +3342,7 @@ try {
   addEventListener('resize', fit);
 
   function flip() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (document.hidden) {
       timer = setTimeout(flip, 600);
       return;
@@ -3896,43 +3410,35 @@ const DOORS = [
     projects: [
       {
         t: "Match Centre",
-        kind: "Sports Data Science",
-        sub: "Two-Stage Pass Modeling & Touchline Decision Support",
-        d: "Chronological evaluation of 117,117 La Liga passes across 120 matches pairing pass completion (0.857 AUC) and conditional shot creation (0.843 AUC) with zero-dependency JS inference (1e-10 parity), live tagging, and YOLO11s detection audits.",
+        d: "Which pass is worth the risk? I used 117,117 passes from 120 La Liga matches to estimate both completion and the chance of a shot within ten seconds.",
         u: "https://achintya.codes/match-centre/",
         cs: "match-centre.html",
-        img: "assets/3d-match-centre.jpg",
-        tags: ["Python", "scikit-learn", "StatsBomb", "YOLOv11", "JavaScript", "CI/CD"]
+        img: "match-centre",
+        tags: ["Python", "scikit-learn", "StatsBomb", "JavaScript"]
       },
       {
         t: "STRATEGOS",
-        kind: "AI Agent",
-        sub: "Autonomous Data Analyst",
-        d: "Full-stack autonomous data scientist agent that reasons in a ReAct loop and safely executes Python code in a secure sandbox.",
+        d: "Upload a dataset and ask a question. STRATEGOS writes Python, runs it in a sandbox and turns the results into charts.",
         u: "https://strategos-data.vercel.app",
         cs: "strategos.html",
-        img: "assets/3d-strategos.jpg",
-        tags: ["FastAPI", "React", "Python", "ReAct", "Sandbox"]
+        img: "strategos",
+        tags: ["FastAPI", "React", "Python", "ReAct"]
       },
       {
         t: "JurisAI",
-        kind: "Legal AI",
-        sub: "RAG Legal Intelligence",
-        d: "Specialized legal chatbot for the Indian judicial system that retrieves case precedents and statutes with semantic vector search.",
+        d: "Search Indian judgments and statutes in plain English. JurisAI looks for relevant passages even when the wording differs from the query.",
         u: "https://botjuris-six.vercel.app",
         cs: "jurisai.html",
-        img: "assets/3d-jurisai.jpg",
-        tags: ["Python", "pgvector", "LLMs", "RAG", "Embeddings"]
+        img: "jurisai",
+        tags: ["Python", "pgvector", "RAG"]
       },
       {
         t: "eCourts Medallion Pipeline",
-        kind: "Data Engineering",
-        sub: "NJDG Case Lakehouse & Marts",
-        d: "End-to-end data pipeline implementing Medallion architecture (Bronze, Silver, Gold) with Apache Airflow, DuckDB, dbt SCD Type 2 modeling, Great Expectations validation, and Metabase dashboards.",
+        d: "I built a pipeline that turns court records into queryable tables, checks data quality and tracks changes to cases over time.",
         u: "https://github.com/raiyashu2004/indian-ecourts-medallion-pipeline",
         cs: "ecourts.html",
-        img: "assets/3d-ecourts.jpg",
-        tags: ["DuckDB", "Apache Airflow", "dbt", "Great Expectations", "Parquet", "Docker"]
+        img: "ecourts",
+        tags: ["Airflow", "DuckDB", "dbt", "Metabase"]
       }
     ]
   },
@@ -3953,33 +3459,27 @@ const DOORS = [
     projects: [
       {
         t: "TransitOps",
-        kind: "Operations Platform",
-        sub: "Smart Transport Dispatch",
-        d: "Enterprise logistics and transport operations platform built at Odoo Hackathon 2026 with database-enforced ACID state machines to eliminate dispatch race conditions.",
+        d: "Two dispatchers can try to book the same vehicle at once. TransitOps uses database transactions to prevent double bookings.",
         u: "https://transitops-1xru.onrender.com",
         cs: "transitops.html",
-        img: "assets/3d-transitops.jpg",
-        tags: ["PostgreSQL 18", "Prisma ORM", "Express", "Node.js", "ACID"]
+        img: "transitops",
+        tags: ["PostgreSQL", "Prisma", "Express", "Node.js"]
       },
       {
         t: "DealFlow360",
-        kind: "Sales Ops Platform",
-        sub: "Odoo Hackathon Finale 2026",
-        d: "Intelligent, self-governing sales operations platform engineered for Odoo Hackathon Finale 2026. Features 24-table PostgreSQL schema, automated approval routing, multi-depot warehouse splitting, cycle-anchored billing proration, and 102 automated HTTP tests.",
+        d: "A sales platform that routes discounts for approval, splits orders across warehouses and adjusts billing when subscriptions change.",
         u: "https://github.com/rpbArpitKhandelwal/odoo_finale_project_2026",
         cs: "dealflow.html",
-        img: "assets/3d-dealflow.jpg",
-        tags: ["PostgreSQL", "Express 5", "React 18", "Odoo Finale", "ACID", "Node.js"]
+        img: "dealflow",
+        tags: ["PostgreSQL", "Express", "React", "Node.js"]
       },
       {
         t: "NOMADIX",
-        kind: "Travel Platform",
-        sub: "Collaborative Trip Engine",
-        d: "Group travel portal featuring AI destination voting consensus, live WebSocket group chat, and automated group expense splitting.",
+        d: "A shared space for planning a trip. Friends vote on destinations, chat in real time and split expenses as they go.",
         u: "https://nomadix-beta.vercel.app",
         cs: "nomadix.html",
-        img: "assets/3d-nomadix.jpg",
-        tags: ["Node.js", "Socket.io", "MongoDB", "Express", "WebSockets"]
+        img: "nomadix",
+        tags: ["Node.js", "Socket.io", "MongoDB"]
       }
     ]
   },
@@ -4000,33 +3500,27 @@ const DOORS = [
     projects: [
       {
         t: "DealFlow360 Sales Cockpit",
-        kind: "Enterprise Full-Stack",
-        sub: "React 18 + PostgreSQL SPA",
-        d: "Custom React 18 + Vite sales portal with hand-built SVG interactive charts, zero external UI libraries, persona-based authorization, and real-time quotation lifecycle tracking.",
+        d: "I built a sales dashboard where teams can follow a quote from draft to approval, with custom charts and controls for each role.",
         u: "https://github.com/rpbArpitKhandelwal/odoo_finale_project_2026",
         cs: "dealflow.html",
-        img: "assets/3d-dealflow.jpg",
-        tags: ["React 18", "Vite", "Custom SVG Charts", "RBAC", "Full-Stack"]
+        img: "dealflow",
+        tags: ["React", "Vite", "SVG", "PostgreSQL"]
       },
       {
         t: "Swiggy MERN Platform",
-        kind: "Food Delivery",
-        sub: "Live Order Tracking App",
-        d: "Full-stack food delivery platform with dual-mode in-memory database auto-seeding, live order tracking, and dynamic promo validation.",
+        d: "A food ordering app with live delivery updates and promo code checks. The demo can start with an in-memory menu.",
         u: "https://raiyashu2004.github.io/swiggy-clone-mern/",
         cs: "swiggy.html",
-        img: "assets/3d-swiggy.jpg",
-        tags: ["React 19", "Vite", "Express", "MongoDB", "Full-Stack"]
+        img: "swiggy",
+        tags: ["React", "Vite", "Express", "MongoDB"]
       },
       {
-        t: "STRATEGOS UI Cockpit",
-        kind: "AI Interface Design",
-        sub: "Autonomous Analytics Console",
-        d: "Sleek dark-mode analytics workstation with live streaming thought process, interactive execution graph, and code diff inspector.",
+        t: "STRATEGOS Console",
+        d: "Follow an analysis as it runs. The console maps each step, streams updates and shows how the Python code changes between attempts.",
         u: "https://strategos-data.vercel.app",
         cs: "strategos.html",
-        img: "assets/3d-strategos.jpg",
-        tags: ["UI Architecture", "Interactive Graphs", "React 19", "Telemetry"]
+        img: "strategos",
+        tags: ["React", "Execution graphs", "Telemetry"]
       }
     ]
   },
@@ -4046,31 +3540,25 @@ const DOORS = [
     page: "Rigorous algorithmic problem solving, active contest rankings, and advanced data structure implementations.",
     projects: [
       {
-        t: "LeetCode Profile",
-        kind: "Coding Profile",
-        sub: "Algorithmic Mastery",
-        d: "Hundreds of solved problems spanning data structures, graphs, trees, and dynamic programming.",
+        t: "LeetCode",
+        d: "My practice history, from tree traversals and graph searches to dynamic programming.",
         u: "https://leetcode.com/u/raiyashu2004/",
-        img: "assets/3d-algorithms.jpg",
-        tags: ["Algorithms", "Data Structures", "Dynamic Programming", "Graphs"]
+        img: "leetcode",
+        tags: ["Problem solving", "Data structures"]
       },
       {
-        t: "Codeforces (@yashu_rai)",
-        kind: "Contest Rating",
-        sub: "Competitive Programming",
-        d: "Active contest profile tackling complex problem sets under timed round constraints.",
+        t: "Codeforces",
+        d: "My contest submissions and rating history under the handle yashu_rai.",
         u: "https://codeforces.com/profile/yashu_rai",
-        img: "assets/3d-algorithms.jpg",
-        tags: ["Codeforces", "Rating", "Speed Coding", "Math"]
+        img: "codeforces",
+        tags: ["Competitive programming", "Math"]
       },
       {
-        t: "Daily Coding Repository",
-        kind: "DSA Solutions",
-        sub: "Algorithmic Implementations in Java",
-        d: "Curated repository of algorithmic solutions, dynamic programming patterns, binary trees, graph traversals, and contest optimizations.",
+        t: "Daily Coding",
+        d: "A collection of Java solutions for trees, graphs and dynamic programming problems.",
         u: "https://github.com/raiyashu2004/Daily_Coding",
-        img: "assets/3d-algorithms.jpg",
-        tags: ["Java", "Algorithms", "Data Structures", "Dynamic Programming"]
+        img: "daily",
+        tags: ["Java", "Algorithms", "Data structures"]
       }
     ]
   }
@@ -4164,13 +3652,12 @@ addEventListener("pointermove", e => {
   if (overBadge) placeBadge(e);
 }, { passive: true });
 
-let currentDoorIndex = 0;
-let currentSlideIndex = 0;
+
+
 let isEntering = false;
 const portalVeil = $("#portalVeil");
 const workView = $("#workView");
-const stackDeck = $("#stackDeck");
-const deckPills = $("#deckPills");
+
 
 /* Reliable Hover Color Transition on Cutout Portrait */
 const figEl = $("#fig");
@@ -4183,274 +3670,115 @@ if (figEl) {
   });
 }
 
-function scrollToCard(index) {
-  const cards = [...stackDeck.querySelectorAll(".stack-card")];
-  if (!cards[index]) return;
-  const card = cards[index];
-  const offset = card.offsetTop - 85;
-  workView.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
-}
+const rooms = $("#rooms");
+const folio = $("#folio");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* Dynamic 3D depth and scale as cards stack on top of each other during scroll (Rishi Thakor pattern) */
-let stackTicking = false;
-let cachedStickyTop = -1;
-function updateCardStackPhysics() {
-  stackTicking = false;
-  const cards = [...stackDeck.querySelectorAll(".stack-card")];
-  if (!cards.length) return;
-  const scrollTop = workView.scrollTop;
-  const pills = [...deckPills.querySelectorAll(".deck-pill")];
-  
-  if (cachedStickyTop < 0 && cards[0]) {
-    cachedStickyTop = parseFloat(getComputedStyle(cards[0]).top) || 72;
-  }
+DOORS.forEach((door, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.title = door.name;
+  button.setAttribute("aria-label", door.name);
+  button.style.setProperty("--paint", door.color);
+  button.innerHTML = '<span aria-hidden="true"></span>';
+  button.addEventListener("click", () => renderGallery(index));
+  rooms.append(button);
+});
 
-  // Phase 1: Batch all layout reads (prevents layout thrashing)
-  const metrics = cards.map(c => {
-    const r = c.getBoundingClientRect();
-    return {
-      top: r.top,
-      height: r.height || 1,
-      offsetTop: c.offsetTop
-    };
+function renderGallery(i) {
+  const {name, projects} = DOORS[i];
+  [...rooms.children].forEach((button, k) => {
+    button.setAttribute("aria-pressed", String(k === i));
   });
-
-  let activeIndex = 0;
-  for (let idx = 0; idx < metrics.length; idx++) {
-    if (scrollTop >= metrics[idx].offsetTop - 140) {
-      activeIndex = idx;
-    }
-  }
-
-  // Phase 2: Batch all style writes
-  cards.forEach((c, idx) => {
-    let p = 0;
-    const nextMetric = metrics[idx + 1];
-    if (nextMetric) {
-      const curr = metrics[idx];
-      p = Math.min(1, Math.max(0, (cachedStickyTop + curr.height - nextMetric.top) / curr.height));
-    }
-    c.style.transform = p ? `scale(${(1 - p * 0.05).toFixed(4)})` : '';
-    c.style.filter = p ? `brightness(${(1 - p * 0.12).toFixed(4)})` : '';
-  });
-
-  pills.forEach((p, idx) => {
-    p.classList.toggle("active", idx === activeIndex);
-  });
-
-  const d = DOORS[currentDoorIndex];
-  if (d && d.projects[activeIndex]) {
-    $("#wSlideCounter").textContent = `Viewing ${activeIndex + 1} of ${d.projects.length}: ${d.projects[activeIndex].t}`;
-  }
-}
-
-workView.addEventListener("scroll", () => {
-  if (!stackTicking) {
-    stackTicking = true;
-    requestAnimationFrame(updateCardStackPhysics);
-  }
-}, { passive: true });
-
-function renderStackedCards(i) {
-  currentDoorIndex = i;
-  cachedStickyTop = -1;
-  const d = DOORS[i];
-
-  $("#wCategoryTag").textContent = d.name;
-  $("#wTitle").textContent = d.name;
-  $("#wDesc").textContent = d.page;
-  $("#wSlideCounter").textContent = `${d.projects.length} Projects Featured`;
-
-  // Build quick category navigation pills
-  deckPills.innerHTML = "";
-  d.projects.forEach((p, idx) => {
-    const pill = document.createElement("button");
-    pill.type = "button";
-    pill.className = "deck-pill" + (idx === 0 ? " active" : "");
-    pill.innerHTML = `<span class="deck-pill__num">0${idx + 1}</span> <span>${p.t}</span>`;
-    pill.addEventListener("click", () => scrollToCard(idx));
-    deckPills.appendChild(pill);
-  });
-
-  // Build stacked cards (alternating flip layout for visual rhythm)
-  stackDeck.innerHTML = "";
-  d.projects.forEach((p, idx) => {
+  $("#wTitle").textContent = name;
+  folio.replaceChildren(...projects.map(({t,d,img,tags,u,cs}, index) => {
+    const external = u.startsWith("https://github.com/") ? "GitHub" : cs ? "Live demo" : "View profile";
     const card = document.createElement("article");
-    card.className = "stack-card" + (idx % 2 === 1 ? " flip" : "");
-    card.style.setProperty("--card-i", idx);
+    card.className = "project";
     card.innerHTML = `
-      <div class="card__header-tab">
-        <span class="card__badge">${p.kind} • Case Showcase</span>
-        <span class="num">0${idx + 1} / 0${d.projects.length}</span>
+      <a class="project__cover" href="${cs || u}" ${cs ? '' : 'target="_blank" rel="noopener"'}
+         aria-label="${t} — ${cs ? 'Case study' : external}">
+        <img src="assets/work/${img}.webp" alt="" width="1440" height="720"
+             loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">
+      </a>
+      <div class="project__text">
+        <h3>${t}</h3>
+        <p>${d}</p>
       </div>
-      <div class="card__left">
-        <h2 class="card__title">${p.t}</h2>
-        <p class="card__sub">${p.sub}</p>
-        <p class="card__desc">${p.d}</p>
-        <div class="card__tags">
-          ${p.tags.map(t => `<span>${t}</span>`).join('')}
-        </div>
-        <div class="card__actions">
-          <a class="card__go-btn" href="${p.u}" target="_blank" rel="noopener">
-            <span>Open live project →</span>
-          </a>
-          ${p.cs ? `<a class="card__case-btn" href="${p.cs}"><span>Read Case Study →</span></a>` : ''}
-        </div>
-      </div>
-      <div class="card__right">
-        <div class="card__mockup">
-          <div class="mockup__bar">
-            <span class="mockup__dots"><i></i><i></i><i></i></span>
-            <span class="mockup__url">${p.u.replace(/^https?:\/\//, '')}</span>
-          </div>
-          <div class="mockup__screen">
-            ${p.img ? `<img class="mockup__3d-art" src="${p.img}" alt="${p.t} 3D Visual" loading="lazy" decoding="async">` : ''}
-            <div class="mockup__art-overlay">
-              <span class="art-tag">${p.kind}</span>
-              <span class="art-title">${p.t}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-    stackDeck.appendChild(card);
-  });
-
-  // Reset scroll position and compute stack appearance
+      <ul class="project__tools" aria-label="Tools and topics">
+        ${tags.map(tag => `<li>${tag}</li>`).join("")}
+      </ul>
+      <div class="project__links">
+        ${cs ? `<a class="study" href="${cs}" aria-label="${t} case study">Case study <span aria-hidden="true">→</span></a>` : ""}
+        <a href="${u}" target="_blank" rel="noopener" aria-label="${t} — ${external}">${external} <span aria-hidden="true">↗</span></a>
+      </div>`;
+    return card;
+  }));
   workView.scrollTop = 0;
-  setTimeout(updateCardStackPhysics, 40);
 }
 
-let savedDoorOrigin = "";
-let savedDoorIndex = 0;
-let isExiting = false;
-
-// Cinematic Gate Entrance: Zoom through the clicked doorway into the room
+let lastDoor;
+let exitTimer;
 function enterDoor(i) {
-  if (isEntering || isExiting) return;
+  if (isEntering || workView.open) return;
   isEntering = true;
-  savedDoorIndex = i;
+  lastDoor = doorsState[i].way;
   hideDoor();
-
-  const u = units[i];
-  const opening = u.querySelector(".opening");
-
-  // Depress the brass lever handle
-  u.classList.add("press");
-  setTimeout(() => u.classList.remove("press"), 300);
-
-  // Swing door wide open
-  doorsState[i].s.set(1.25);
-
-  // Compute center of clicked doorway opening
-  const r = opening.getBoundingClientRect();
-  const sr = sec.getBoundingClientRect();
-  const cx = r.left + r.width * 0.5 - sr.left;
-  const cy = r.top + r.height * 0.45 - sr.top;
-  savedDoorOrigin = `${cx}px ${cy}px`;
-
-  sec.style.transformOrigin = savedDoorOrigin;
-  sec.classList.remove("exiting-gate");
+  setBadge(false);
+  doorsState[i].s.set(1.2);
+  const r = lastDoor.getBoundingClientRect();
+  const box = sec.getBoundingClientRect();
+  sec.style.transformOrigin = (r.left + r.width/2 - box.left) + "px " + (r.top + r.height/2 - box.top) + "px";
   sec.classList.add("entering-gate");
   portalVeil.classList.add("active");
-
+  renderGallery(i);
   setTimeout(() => {
-    // Open walk-in room view with stacked cards
-    renderStackedCards(i);
-    // Lock background scroll without resetting page scroll position
     document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    workView.hidden = false;
-    requestAnimationFrame(() => {
-      workView.classList.add("open");
-    });
-
-    setTimeout(() => {
-      portalVeil.classList.remove("active");
-      sec.classList.remove("entering-gate");
-      // Keep sec positioned at the door in the background
-      sec.style.transformOrigin = savedDoorOrigin;
-      sec.style.transform = "scale(7.5)";
-      sec.style.opacity = "0";
-      doorsState[i].s.set(1.25);
-      isEntering = false;
-    }, 200);
-  }, 620);
-}
-
-// Cinematic Gate Exit: Smooth camera pull-back moving backwards out of the door
-function closeDoor() {
-  if (isExiting || isEntering) return;
-  isExiting = true;
-  const i = savedDoorIndex >= 0 ? savedDoorIndex : (currentDoorIndex >= 0 ? currentDoorIndex : 0);
-  const u = units[i];
-
-  // 1. Ensure the scene behind workView is prepared at the exact open doorway
-  if (doorsState[i]) {
-    doorsState[i].s.set(1.25);
-  }
-  sec.classList.remove("entering-gate", "exiting-gate");
-  sec.style.transformOrigin = savedDoorOrigin || `${sec.offsetWidth / 2}px ${sec.offsetHeight / 2}px`;
-  sec.style.transform = "scale(7.5)";
-  sec.style.opacity = "0";
-
-  // 2. Animate room view out
-  workView.classList.remove("open");
-  workView.classList.add("exiting");
-  portalVeil.classList.add("active");
-
-  setTimeout(() => {
-    // 3. Hide room view and reveal doorway
-    workView.hidden = true;
-    workView.classList.remove("exiting");
+    workView.showModal();
+    workView.scrollTop = 0;
+    requestAnimationFrame(() => workView.classList.add("open"));
     portalVeil.classList.remove("active");
-
-    // Show the open doorway at peak zoom
-    sec.style.opacity = "1";
-    void sec.offsetWidth; // force DOM reflow
-
-    // 4. Trigger smooth camera pull-back (moving backwards out of the doorway)
-    sec.classList.add("exiting-gate");
-    sec.style.transform = "scale(1)";
-
-    // 5. Halfway through pull-back, swing the open door gently shut with brass latch rebound
-    setTimeout(() => {
-      if (doorsState[i]) {
-        doorsState[i].s.set(0);
-      }
-      if (u) {
-        u.classList.add("press");
-        setTimeout(() => u.classList.remove("press"), 300);
-      }
-    }, 380);
-
-    // 6. Complete moving out effect and restore normal interactive state
-    setTimeout(() => {
-      sec.classList.remove("exiting-gate");
-      sec.style.transform = "";
-      sec.style.transformOrigin = "";
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      isEntering = false;
-      isExiting = false;
-    }, 800);
-  }, 280);
+    sec.classList.remove("entering-gate");
+    sec.style.transformOrigin = "";
+    hideDoor();
+    isEntering = false;
+  }, reducedMotion.matches ? 0 : 520);
 }
+
+function closeDoor() {
+  if (!workView.open) return;
+  workView.classList.remove("open");
+  clearTimeout(exitTimer);
+  exitTimer = setTimeout(() => workView.close(), reducedMotion.matches ? 0 : 180);
+}
+workView.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeDoor();
+});
+workView.addEventListener("close", () => {
+  document.documentElement.style.overflow = "";
+  lastDoor?.focus({preventScroll:true});
+  const url = new URL(location.href);
+  if (url.searchParams.has("door")) {
+    url.searchParams.delete("door");
+    if (url.protocol !== "file:") history.replaceState(null, "", url);
+  }
+});
 
 // Open door from nav, dropdown, or mobile drawer
 window.openDoor = function(i) {
   if (typeof window.closeNavDrop === 'function') window.closeNavDrop();
   if (typeof window.toggleMobMenu === 'function') window.toggleMobMenu(false);
-  if (!workView.hidden) {
-    renderStackedCards(i);
+  if (workView.open) {
+    renderGallery(i);
     workView.scrollTop = 0;
     return;
   }
   const secTop = sec.getBoundingClientRect().top + window.pageYOffset;
   const currY = window.pageYOffset;
   if (Math.abs(currY - secTop) > 150) {
-    sec.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => enterDoor(i), 420);
+    sec.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+    setTimeout(() => enterDoor(i), reducedMotion.matches ? 0 : 420);
   } else {
     enterDoor(i);
   }
@@ -4471,7 +3799,7 @@ try {
 // Wire door click to enterDoor
 doorsState.forEach((d, i) => {
   d.way.addEventListener("pointerenter", e => {
-    if (isEntering) return;
+    if (isEntering || e.pointerType === "touch" || matchMedia("(max-width: 768px)").matches) return;
     placeBadge(e);
     setBadge(true);
     showDoor(i);
@@ -4492,30 +3820,6 @@ sec.addEventListener("pointerleave", () => {
 });
 
 $("#backBtn").onclick = closeDoor;
-
-// Keyboard Navigation (Esc to close, ArrowDown / ArrowUp to cycle stacked cards)
-addEventListener("keydown", e => {
-  if (!workView.hidden) {
-    if (e.key === "Escape") closeDoor();
-    else if (e.key === "ArrowDown" || e.key === "PageDown") {
-      const cards = [...stackDeck.querySelectorAll(".stack-card")];
-      const cur = cards.findIndex(c => c.getBoundingClientRect().top > 120);
-      if (cur !== -1 && cur < cards.length) {
-        e.preventDefault();
-        scrollToCard(cur);
-      }
-    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-      const cards = [...stackDeck.querySelectorAll(".stack-card")];
-      const cur = cards.findIndex(c => c.getBoundingClientRect().top >= 90);
-      if (cur > 0) {
-        e.preventDefault();
-        scrollToCard(cur - 1);
-      }
-    }
-  }
-});
-
-
 
 /* =====================================================================
    MY STORY TIMELINE DATA

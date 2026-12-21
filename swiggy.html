@@ -6,8 +6,15 @@
   <title>Swiggy MERN Platform - Achintya Rai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem("achintya-theme-mode");
+      if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches))
+        document.documentElement.dataset.mode = "dark";
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
